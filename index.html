@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5ff">
+  <title>SkillVerse | Student Career Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <a href="#" class="brand">
+        <span class="brand-icon">✦</span>
+        <span>skill<span class="brand-highlight">verse</span></span>
+      </a>
+
+      <div class="profile-mini">
+        <div class="avatar">S</div>
+        <div>
+          <strong>Student Workspace</strong>
+          <span>Personal growth hub</span>
+        </div>
+      </div>
+
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="navigation">
+        <button class="nav-item active" data-page="dashboard">
+          <span>⌂</span> Dashboard
+        </button>
+        <button class="nav-item" data-page="quiz">
+          <span>✧</span> Career Discovery
+        </button>
+        <button class="nav-item" data-page="careers">
+          <span>◈</span> Career Explorer
+        </button>
+        <button class="nav-item" data-page="skills">
+          <span>▤</span> Skill Intelligence
+        </button>
+        <button class="nav-item" data-page="roadmaps">
+          <span>⌁</span> Learning Roadmaps
+        </button>
+      </nav>
+
+      <p class="nav-label">MY PROGRESS</p>
+      <nav class="navigation">
+        <button class="nav-item" data-page="planner">
+          <span>▦</span> Study Planner
+        </button>
+        <button class="nav-item" data-page="goals">
+          <span>◎</span> Goals & Habits
+        </button>
+        <button class="nav-item" data-page="achievements">
+          <span>♛</span> Achievements
+        </button>
+        <button class="nav-item" data-page="portfolio">
+          <span>▣</span> My Portfolio
+        </button>
+      </nav>
+
+      <p class="nav-label">TOOLS</p>
+      <nav class="navigation">
+        <button class="nav-item" data-page="compare">
+          <span>⇄</span> Career Comparison
+        </button>
+        <button class="nav-item" data-page="assistant">
+          <span>✳</span> Career Assistant
+        </button>
+        <button class="nav-item" data-page="notifications">
+          <span>♧</span> Notifications
+          <span class="nav-dot"></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-icon">✦</span>
+          <strong>Your future starts here.</strong>
+          <p>Small steps today. Bigger possibilities tomorrow.</p>
+        </div>
+        <button class="nav-item" id="themeToggle">
+          <span id="themeIcon">☾</span> Toggle appearance
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <main class="main-content">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-button" id="menuButton" aria-label="Toggle menu">☰</button>
+          <div>
+            <p class="breadcrumb">Workspace / <span id="pageName">Dashboard</span></p>
+            <h2 id="topHeading">Your learning universe</h2>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <span class="date-label" id="todayDate"></span>
+          <button class="icon-button notification-button" id="topNotificationButton" aria-label="Notifications">♧</button>
+          <div class="top-avatar">S</div>
+        </div>
+      </header>
+
+      <div class="page-container">
+
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+
+  <!-- Welcome section -->
+  <div class="dashboard-welcome">
+    <div>
+      <span class="eyebrow">YOUR CAREER DEVELOPMENT SPACE</span>
+      <h1>Welcome to your <span>future.</span></h1>
+      <p>Build skills, explore opportunities and make progress towards your goals.</p>
+      <div class="welcome-actions">
+        <button class="primary-button" data-go="quiz">Discover your career →</button>
+        <button class="secondary-button" data-go="careers">Explore careers</button>
+      </div>
+    </div>
+    <div class="welcome-visual">
+      <div class="visual-circle circle-one"></div>
+      <div class="visual-circle circle-two"></div>
+      <div class="visual-star">✦</div>
+      <span class="visual-tag tag-one">DISCOVER</span>
+      <span class="visual-tag tag-two">DEVELOP</span>
+      <span class="visual-tag tag-three">ACHIEVE</span>
+    </div>
+  </div>
+
+  <!-- Overview cards -->
+  <div class="dashboard-section-title">
+    <div>
+      <span class="eyebrow">OVERVIEW</span>
+      <h2>Your progress</h2>
+    </div>
+    <span class="dashboard-status">● Your workspace</span>
+  </div>
+
+  <div class="stats-grid">
+    <article class="stat-card stat-purple">
+      <div class="stat-top"><span>Goals completed</span><span class="stat-icon purple">◎</span></div>
+      <h2 id="statGoals">0</h2>
+      <p>Keep moving forward</p>
+    </article>
+    <article class="stat-card stat-blue">
+      <div class="stat-top"><span>Projects created</span><span class="stat-icon blue">▣</span></div>
+      <h2 id="statProjects">0</h2>
+      <p>Your ideas in action</p>
+    </article>
+    <article class="stat-card stat-pink">
+      <div class="stat-top"><span>Roadmap progress</span><span class="stat-icon pink">⌁</span></div>
+      <h2 id="statRoadmap">0%</h2>
+      <p>Learning milestones</p>
+    </article>
+    <article class="stat-card stat-gold">
+      <div class="stat-top"><span>Experience points</span><span class="stat-icon gold">✦</span></div>
+      <h2 id="statXP">0 XP</h2>
+      <p id="statLevel">Level 1 · Explorer</p>
+    </article>
+  </div>
+
+  <!-- Analytics and journey -->
+  <div class="reference-dashboard-grid">
+
+    <article class="panel reference-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">CAREER ANALYTICS</span>
+          <h3>Your skill intelligence</h3>
+        </div>
+        <button class="text-button" data-go="skills">View all →</button>
+      </div>
+
+      <div class="skill-overview">
+        <div class="skill-overview-heading">
+          <div>
+            <strong>Skills to develop</strong>
+            <p>Explore the abilities that support your career growth.</p>
+          </div>
+          <span class="skill-overview-icon">✧</span>
+        </div>
+
+        <div class="skill-bars">
+          <div class="skill-bar-item">
+            <div><span>Technical skills</span><strong>85%</strong></div>
+            <div class="reference-track"><span style="width:85%"></span></div>
+          </div>
+          <div class="skill-bar-item">
+            <div><span>Problem solving</span><strong>70%</strong></div>
+            <div class="reference-track blue-track"><span style="width:70%"></span></div>
+          </div>
+          <div class="skill-bar-item">
+            <div><span>Creative thinking</span><strong>65%</strong></div>
+            <div class="reference-track pink-track"><span style="width:65%"></span></div>
+          </div>
+          <div class="skill-bar-item">
+            <div><span>Communication</span><strong>75%</strong></div>
+            <div class="reference-track gold-track"><span style="width:75%"></span></div>
+          </div>
+        </div>
+
+        <p class="demo-note">Illustrative skill levels — complete your skill analysis for your own results.</p>
+        <button class="secondary-button" data-go="skills">Analyze my skills →</button>
+      </div>
+    </article>
+
+    <article class="panel reference-panel journey-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">YOUR JOURNEY</span>
+          <h3>Experience level</h3>
+        </div>
+        <span class="journey-icon">✦</span>
+      </div>
+
+      <div class="level-display">
+        <div class="level-number" id="levelNumber">01</div>
+        <div>
+          <strong id="levelTitle">Explorer</strong>
+          <p id="levelDescription">Your journey begins here.</p>
+        </div>
+      </div>
+
+      <div class="journey-progress">
+        <div class="journey-progress-label">
+          <span>Next level</span>
+          <strong id="xpCaption">0 / 100 XP to next level</strong>
+        </div>
+        <div class="progress-track">
+          <div id="xpProgress" class="progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <button class="secondary-button full-button" data-go="achievements">View achievements →</button>
+    </article>
+
+  </div>
+
+  <!-- Recommendations -->
+  <div class="dashboard-section-title recommendation-heading">
+    <div>
+      <span class="eyebrow">EXPLORE & LEARN</span>
+      <h2>Recommended for you</h2>
+    </div>
+    <button class="text-button" data-go="careers">Explore all →</button>
+  </div>
+
+  <div class="recommendation-grid">
+    <article class="recommendation-card recommendation-lavender">
+      <div class="recommendation-symbol">⌘</div>
+      <span>CAREER PATH</span>
+      <h3>Explore technology careers</h3>
+      <p>Discover software development, data and other technology opportunities.</p>
+      <button data-go="careers">Explore careers ↗</button>
+    </article>
+
+    <article class="recommendation-card recommendation-blue">
+      <div class="recommendation-symbol">▤</div>
+      <span>SKILL DEVELOPMENT</span>
+      <h3>Understand your strengths</h3>
+      <p>Explore your skills and identify areas you can develop.</p>
+      <button data-go="skills">Explore skills ↗</button>
+    </article>
+
+    <article class="recommendation-card recommendation-peach">
+      <div class="recommendation-symbol">✧</div>
+      <span>LEARNING JOURNEY</span>
+      <h3>Build your learning roadmap</h3>
+      <p>Follow structured milestones towards your career goals.</p>
+      <button data-go="roadmaps">View roadmaps ↗</button>
+    </article>
+  </div>
+
+  <!-- Activity and weekly progress -->
+  <div class="reference-dashboard-grid bottom-dashboard-grid">
+
+    <article class="panel reference-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">RECENT ACTIVITY</span>
+          <h3>Your latest updates</h3>
+        </div>
+        <button class="text-button" data-go="notifications">View all →</button>
+      </div>
+      <div id="dashboardActivity" class="activity-list">
+        <p class="empty-text">Your activities will appear here as you use SkillVerse.</p>
+      </div>
+    </article>
+
+    <article class="panel reference-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">WEEKLY OVERVIEW</span>
+          <h3>Your weekly focus</h3>
+        </div>
+        <span class="journey-icon">▦</span>
+      </div>
+
+      <div class="weekly-summary">
+        <div class="weekly-number" id="weeklyCompleted">0</div>
+        <p>Goals completed this week</p>
+        <div class="progress-track">
+          <div id="weeklyProgress" class="progress-fill" style="width:0%"></div>
+        </div>
+        <button class="secondary-button full-button" data-go="planner">Open study planner →</button>
+      </div>
+    </article>
+
+  </div>
+
+</section>
+
+
+        <!-- CAREER QUIZ -->
+        <section class="page" id="quiz">
+          <div class="page-intro">
+            <span class="eyebrow">CAREER DISCOVERY</span>
+            <h1>Discover your direction.</h1>
+            <p>Answer a few questions about your interests and working preferences to explore career possibilities.</p>
+          </div>
+          <div class="quiz-layout">
+            <article class="panel quiz-panel">
+              <div class="quiz-top">
+                <span id="quizCounter">Question 1 of 8</span>
+                <span id="quizPercent">0% completed</span>
+              </div>
+              <div class="progress-track"><div id="quizProgress" class="progress-fill" style="width:0%"></div></div>
+              <div id="quizContent"></div>
+            </article>
+            <aside class="panel quiz-aside">
+              <div class="quiz-aside-icon">✧</div>
+              <h3>Explore your potential</h3>
+              <p>There are many possible career paths. This quiz is a starting point for discovering what interests you.</p>
+              <div class="quiz-note">Your results are suggestions, not a fixed career decision.</div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- CAREER EXPLORER -->
+        <section class="page" id="careers">
+          <div class="page-intro">
+            <span class="eyebrow">EXPLORE POSSIBILITIES</span>
+            <h1>Find a career that inspires you.</h1>
+            <p>Explore career paths, understand their skills and discover what you can learn next.</p>
+          </div>
+          <div class="filter-bar">
+            <div class="search-box"><span>⌕</span><input type="search" id="careerSearch" placeholder="Search careers or skills..."></div>
+            <select id="careerFilter" aria-label="Filter careers">
+              <option value="all">All categories</option>
+              <option value="Technology">Technology</option>
+              <option value="Design">Design</option>
+              <option value="Business">Business</option>
+              <option value="Data">Data</option>
+            </select>
+          </div>
+          <div class="career-grid" id="careerGrid"></div>
+          <div id="careerDetail" class="detail-container"></div>
+        </section>
+
+        <!-- SKILL INTELLIGENCE -->
+        <section class="page" id="skills">
+          <div class="page-intro">
+            <span class="eyebrow">SKILL INTELLIGENCE</span>
+            <h1>Understand your skill profile.</h1>
+            <p>Rate your current abilities and identify areas you can develop for your chosen career.</p>
+          </div>
+          <div class="panel">
+            <div class="panel-heading">
+              <div><h3>Choose your target career</h3><p>Select a career to view its recommended skills.</p></div>
+            </div>
+            <select id="skillCareer" class="wide-select" aria-label="Choose a career"></select>
+            <div id="skillInputs" class="skill-input-grid"></div>
+            <button class="primary-button" id="analyzeButton">Analyze my skills →</button>
+          </div>
+          <div id="analysisResult" class="analysis-grid"></div>
+          <div class="panel analytics-panel">
+            <div class="panel-heading"><div><span class="eyebrow">VISUAL ANALYTICS</span><h3>Your skill profile</h3></div></div>
+            <div id="skillRadar" class="chart-placeholder"><p>Complete a skill analysis to see your visual profile.</p></div>
+          </div>
+        </section>
+
+        <!-- ROADMAPS -->
+        <section class="page" id="roadmaps">
+          <div class="page-intro">
+            <span class="eyebrow">LEARNING ROADMAPS</span>
+            <h1>Turn curiosity into capability.</h1>
+            <p>Follow a structured learning journey, complete milestones and track your progress.</p>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Choose your learning path</h3><p>Explore a roadmap for your career interest.</p></div></div>
+            <select id="roadmapCareer" class="wide-select" aria-label="Choose roadmap"></select>
+            <div id="roadmapContent"></div>
+          </div>
+        </section>
+
+        <!-- STUDY PLANNER -->
+        <section class="page" id="planner">
+          <div class="page-intro">
+            <span class="eyebrow">PLAN WITH PURPOSE</span>
+            <h1>Your personal study planner.</h1>
+            <p>Organize learning sessions, plan your week and stay consistent with your goals.</p>
+          </div>
+          <div class="planner-layout">
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Create a study session</h3><p>Add a session to your schedule.</p></div></div>
+              <form id="sessionForm" class="stack-form">
+                <label>Session title<input id="sessionTitle" type="text" placeholder="e.g. Learn Java basics" required></label>
+                <label>Subject or skill<input id="sessionSubject" type="text" placeholder="e.g. Programming" required></label>
+                <div class="form-row">
+                  <label>Date<input id="sessionDate" type="date" required></label>
+                  <label>Duration (minutes)<input id="sessionDuration" type="number" min="5" max="600" value="60" required></label>
+                </div>
+                <label>Time<input id="sessionTime" type="time" required></label>
+                <button class="primary-button" type="submit">＋ Add session</button>
+              </form>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><span class="eyebrow">YOUR SCHEDULE</span><h3>Upcoming sessions</h3></div></div>
+              <div id="sessionList" class="session-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- GOALS -->
+        <section class="page" id="goals">
+          <div class="page-intro">
+            <span class="eyebrow">SMALL STEPS, BIG RESULTS</span>
+            <h1>Make progress every day.</h1>
+            <p>Set meaningful goals and track the progress you make along the way.</p>
+          </div>
+          <div class="goal-overview panel">
+            <div><span class="eyebrow">GOAL COMPLETION</span><h2 id="goalProgressText">0 of 0 completed</h2><p>Every completed goal moves you forward.</p></div>
+            <div class="goal-circle" id="goalPercent">0%</div>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Create a new goal</h3><p>Make it clear, realistic and achievable.</p></div></div>
+            <form id="goalForm" class="inline-form">
+              <input id="goalInput" type="text" placeholder="What would you like to achieve?" required>
+              <input id="goalDate" type="date" required>
+              <button class="primary-button" type="submit">＋ Add goal</button>
+            </form>
+            <div class="progress-track goal-progress-track"><div id="goalProgressBar" class="progress-fill" style="width:0%"></div></div>
+            <div id="goalList" class="goal-list"></div>
+          </div>
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+        <section class="page" id="achievements">
+          <div class="page-intro">
+            <span class="eyebrow">CELEBRATE YOUR PROGRESS</span>
+            <h1>Every milestone matters.</h1>
+            <p>Earn experience points and unlock achievements as you explore and learn.</p>
+          </div>
+          <div class="achievement-overview panel">
+            <div class="achievement-emblem">♛</div>
+            <div><span class="eyebrow">YOUR CURRENT LEVEL</span><h2 id="achievementLevel">Level 1 · Explorer</h2><p id="achievementXP">0 experience points earned</p></div>
+          </div>
+          <div class="section-heading"><div><h2>Your achievements</h2><p>Complete activities to unlock new badges.</p></div></div>
+          <div id="achievementGrid" class="achievement-grid"></div>
+        </section>
+
+        <!-- PORTFOLIO -->
+        <section class="page" id="portfolio">
+          <div class="page-intro">
+            <span class="eyebrow">SHOWCASE YOUR WORK</span>
+            <h1>Your ideas deserve a spotlight.</h1>
+            <p>Build a collection of projects that demonstrates your creativity and growing skills.</p>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Add a project</h3><p>Show what you've been working on.</p></div></div>
+            <form id="projectForm" class="stack-form">
+              <div class="form-row">
+                <label>Project name<input id="projectName" type="text" placeholder="Project title" required></label>
+                <label>Category<select id="projectCategory"><option>Web Development</option><option>App Development</option><option>Design</option><option>Data Science</option><option>Other</option></select></label>
+              </div>
+              <label>Technologies used<input id="projectStack" type="text" placeholder="HTML, CSS, JavaScript"></label>
+              <label>Project description<textarea id="projectDescription" rows="3" placeholder="What does your project do?"></textarea></label>
+              <label>Project link<input id="projectLink" type="url" placeholder="https://..."></label>
+              <button class="primary-button" type="submit">＋ Add to portfolio</button>
+            </form>
+          </div>
+          <div class="section-heading"><div><h2>My projects</h2><p>Your personal showcase.</p></div></div>
+          <div class="career-grid project-grid" id="projectGrid"></div>
+        </section>
+
+        <!-- CAREER COMPARISON -->
+        <section class="page" id="compare">
+          <div class="page-intro">
+            <span class="eyebrow">MAKE INFORMED CHOICES</span>
+            <h1>Compare career paths.</h1>
+            <p>Explore the differences between two careers and understand what each path involves.</p>
+          </div>
+          <div class="panel">
+            <div class="comparison-selectors">
+              <label>Career one<select id="compareOne"></select></label>
+              <span class="compare-symbol">⇄</span>
+              <label>Career two<select id="compareTwo"></select></label>
+            </div>
+            <button class="primary-button" id="compareButton">Compare careers →</button>
+            <div id="comparisonResult"></div>
+          </div>
+        </section>
+
+        <!-- CAREER ASSISTANT -->
+        <section class="page" id="assistant">
+          <div class="page-intro">
+            <span class="eyebrow">CAREER GUIDANCE</span>
+            <h1>Meet your career assistant.</h1>
+            <p>Ask questions about skills, career paths and learning plans.</p>
+          </div>
+          <div class="assistant-layout panel">
+            <div class="assistant-header">
+              <div class="assistant-avatar">✳</div>
+              <div><strong>SkillVerse Guide</strong><span><i></i> Demo guidance assistant</span></div>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="chat-bubble assistant-message">Hello! I'm your SkillVerse guide. Ask me about career options, learning roadmaps or skills you can develop.</div>
+            </div>
+            <div class="suggestion-chips">
+              <button type="button" class="suggestion-chip" data-prompt="How do I become a web developer?">How do I become a web developer?</button>
+              <button type="button" class="suggestion-chip" data-prompt="What skills should I learn?">What skills should I learn?</button>
+              <button type="button" class="suggestion-chip" data-prompt="How can I build a portfolio?">How can I build a portfolio?</button>
+            </div>
+            <form id="chatForm" class="chat-input">
+              <input id="chatInput" type="text" placeholder="Ask your career question..." required>
+              <button class="primary-button" type="submit">Send ↑</button>
+            </form>
+            <p class="assistant-disclaimer">This is a rule-based educational demo, not a live AI adviser.</p>
+          </div>
+        </section>
+
+        <!-- NOTIFICATIONS -->
+        <section class="page" id="notifications">
+          <div class="page-intro">
+            <span class="eyebrow">YOUR ACTIVITY CENTRE</span>
+            <h1>Stay updated.</h1>
+            <p>Keep track of your activities, milestones and learning progress.</p>
+          </div>
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Recent notifications</h3><p>Your SkillVerse activity feed.</p></div><button class="text-button" id="clearNotifications">Clear all</button></div>
+            <div id="notificationList" class="notification-list"></div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <div class="footer-brand">✦ skillverse</div>
+          <p>Discover your potential. Design your future.</p>
+          <span>Student Career Intelligence Platform</span>
+        </footer>
+
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
