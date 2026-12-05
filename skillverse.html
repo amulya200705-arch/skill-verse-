@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillVerse – Discover Your Skills. Explore Your Future.</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="skillverse.css" />
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo" data-nav="home">
+        <span class="logo-icon"><i class="fa-solid fa-compass-drafting"></i></span>
+        <span class="logo-text">Skill<span>Verse</span></span>
+      </a>
+
+      <!-- Global Search Bar -->
+      <div class="global-search-wrapper">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="global-search-input" placeholder="Search careers, skills, roadmaps, resources..." aria-label="Global search" autocomplete="off" />
+        <div id="global-search-results" class="search-dropdown hidden"></div>
+      </div>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#dashboard" class="nav-link" data-nav="dashboard">Dashboard</a>
+        <a href="#quiz" class="nav-link" data-nav="quiz">Career Quiz</a>
+        <a href="#assessments" class="nav-link" data-nav="assessments">Skill Tests</a>
+        <a href="#careers" class="nav-link" data-nav="careers">Careers</a>
+        <a href="#roadmap" class="nav-link" data-nav="roadmap">Roadmaps</a>
+        <a href="#resources" class="nav-link" data-nav="resources">Resources</a>
+        <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="nav-actions">
+        <button id="notif-toggle-btn" class="icon-btn" aria-label="Notifications" title="Notifications">
+          <i class="fa-regular fa-bell"></i>
+          <span class="badge-dot" id="notif-badge">3</span>
+        </button>
+        <button id="theme-toggle-btn" class="icon-btn" aria-label="Toggle Dark Mode" title="Toggle Theme">
+          <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Open Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Notification Dropdown Panel -->
+    <div id="notif-panel" class="notif-panel hidden">
+      <div class="notif-header">
+        <h4>Notifications</h4>
+        <button id="mark-notifs-read" class="text-btn">Mark all read</button>
+      </div>
+      <ul id="notif-list" class="notif-list"></ul>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="main-content">
+    <!-- ==================== 1. HOME VIEW ==================== -->
+    <section id="view-home" class="page-view active">
+      <!-- Hero Section -->
+      <div class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="pill-badge"><i class="fa-solid fa-sparkles"></i> Smart Student Career Compass</span>
+            <h1>Discover Your Skills. <span class="gradient-text">Explore Your Future.</span></h1>
+            <p class="hero-subtitle">
+              Stop guessing what career fits you best. Take structured discovery quizzes, benchmark your core skills, follow interactive step-by-step roadmaps, and build real-world projects—all in one unified student platform.
+            </p>
+            <div class="hero-cta-group">
+              <button class="btn btn-primary btn-lg" data-nav="quiz">
+                <i class="fa-solid fa-rocket"></i> Get Started
+              </button>
+              <button class="btn btn-outline btn-lg" data-nav="careers">
+                <i class="fa-solid fa-compass"></i> Explore Careers
+              </button>
+            </div>
+            <div class="hero-trust-metrics">
+              <div><strong>12+</strong><span>Tech & Product Roles</span></div>
+              <div><strong>6</strong><span>Skill Benchmarks</span></div>
+              <div><strong>100%</strong><span>Free Student Toolkit</span></div>
+            </div>
+          </div>
+
+          <!-- Futuristic CSS/SVG Graphic Illustration -->
+          <div class="hero-visual">
+            <div class="orbit-card main-preview-card">
+              <div class="preview-header">
+                <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+                <span class="preview-title">SkillVerse Career Match Engine</span>
+              </div>
+              <div class="preview-body">
+                <div class="match-item">
+                  <div class="match-info">
+                    <span class="match-role"><i class="fa-solid fa-layer-group"></i> Full Stack Developer</span>
+                    <span class="match-score">94% Match</span>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width: 94%;"></div></div>
+                </div>
+                <div class="match-item">
+                  <div class="match-info">
+                    <span class="match-role"><i class="fa-solid fa-brain"></i> AI Engineer</span>
+                    <span class="match-score">87% Match</span>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width: 87%;"></div></div>
+                </div>
+                <div class="match-item">
+                  <div class="match-info">
+                    <span class="match-role"><i class="fa-solid fa-pen-nib"></i> UI/UX Designer</span>
+                    <span class="match-score">81% Match</span>
+                  </div>
+                  <div class="progress-bar"><div class="progress-fill" style="width: 81%;"></div></div>
+                </div>
+                <div class="floating-stat-chips">
+                  <span class="stat-chip"><i class="fa-solid fa-fire"></i> 5-Day Streak</span>
+                  <span class="stat-chip"><i class="fa-solid fa-award"></i> Roadmap Active</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why SkillVerse Section -->
+      <section class="section-block bg-subtle">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-tag">Why SkillVerse?</span>
+            <h2>Built to Bridge the College-to-Career Gap</h2>
+            <p>Most students pick careers based on peer pressure instead of personal strengths. SkillVerse replaces confusion with structured self-discovery.</p>
+          </div>
+          <div class="grid-3">
+            <div class="feature-card">
+              <div class="icon-box purple"><i class="fa-solid fa-bullseye"></i></div>
+              <h3>Clarity Over Guesswork</h3>
+              <p>Map your natural interests, problem-solving style, and creativity directly to modern industry roles with transparent rule-based matching.</p>
+            </div>
+            <div class="feature-card">
+              <div class="icon-box blue"><i class="fa-solid fa-chart-line"></i></div>
+              <h3>Measurable Skill Growth</h3>
+              <p>Identify blind spots early through focused skill assessments and track every completed learning stage right in your browser.</p>
+            </div>
+            <div class="feature-card">
+              <div class="icon-box indigo"><i class="fa-solid fa-laptop-code"></i></div>
+              <h3>Portfolio-First Execution</h3>
+              <p>Move beyond passive tutorials with curated resources and hands-on project blueprints tailored to your chosen career path.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Platform Features -->
+      <section class="section-block">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-tag">Platform Modules</span>
+            <h2>Everything You Need in One Workspace</h2>
+          </div>
+          <div class="grid-3">
+            <div class="module-card" data-nav="quiz">
+              <i class="fa-solid fa-clipboard-question module-icon"></i>
+              <h3>Career Discovery Quiz</h3>
+              <p>12 scenario-based questions analyzing your work style, analytical depth, and creative instincts.</p>
+              <span class="card-link">Take Quiz <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <div class="module-card" data-nav="assessments">
+              <i class="fa-solid fa-gauge-high module-icon"></i>
+              <h3>Skill Assessments</h3>
+              <p>Test your aptitude across Programming, Logic, Creativity, Communication, Problem-Solving & Analysis.</p>
+              <span class="card-link">Start Test <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <div class="module-card" data-nav="careers">
+              <i class="fa-solid fa-briefcase module-icon"></i>
+              <h3>12+ Career Profiles</h3>
+              <p>Deep-dive into tech stacks, soft skills, responsibilities, and future scope for 12 high-growth roles.</p>
+              <span class="card-link">Browse Roles <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <div class="module-card" data-nav="roadmap">
+              <i class="fa-solid fa-route module-icon"></i>
+              <h3>Interactive Roadmaps</h3>
+              <p>Stage-by-stage learning checklists with live completion tracking saved automatically.</p>
+              <span class="card-link">View Roadmaps <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <div class="module-card" data-nav="resources">
+              <i class="fa-solid fa-book-open-reader module-icon"></i>
+              <h3>Curated Resource Hub</h3>
+              <p>Filter verified courses, documentation, YouTube channels, and coding practice platforms.</p>
+              <span class="card-link">Explore Library <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <div class="module-card" data-nav="projects">
+              <i class="fa-solid fa-lightbulb module-icon"></i>
+              <h3>Project Idea Generator</h3>
+              <p>Generate domain-specific capstone and portfolio project ideas with tech stacks and skill outcomes.</p>
+              <span class="card-link">Generate Ideas <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Popular Career Paths Preview -->
+      <section class="section-block bg-subtle">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-tag">Trending Roles</span>
+            <h2>Popular Career Paths</h2>
+            <p>Explore some of the most sought-after technology and digital product careers.</p>
+          </div>
+          <div id="home-popular-careers" class="grid-4"></div>
+          <div class="center-cta">
+            <button class="btn btn-primary" data-nav="careers">View All 12 Careers <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section class="section-block">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-tag">4-Step Workflow</span>
+            <h2>How SkillVerse Works</h2>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card">
+              <span class="step-num">01</span>
+              <h3>Discover</h3>
+              <p>Answer the 12-question Career Discovery Quiz to uncover roles aligned with your strengths.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">02</span>
+              <h3>Benchmark</h3>
+              <p>Take quick skill assessments to measure where you stand today and what needs improvement.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">03</span>
+              <h3>Follow Roadmap</h3>
+              <p>Pick your target career and check off structured milestones from fundamentals to deployment.</p>
+            </div>
+            <div class="step-card">
+              <span class="step-num">04</span>
+              <h3>Build & Track</h3>
+              <p>Generate real-world project ideas, bookmark resources, and earn badges on your dashboard.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Student Impact Stats -->
+      <section class="impact-banner">
+        <div class="container impact-grid">
+          <div class="impact-item">
+            <h3>12</h3>
+            <p>Comprehensive Career Blueprints</p>
+          </div>
+          <div class="impact-item">
+            <h3>96+</h3>
+            <p>Structured Roadmap Milestones</p>
+          </div>
+          <div class="impact-item">
+            <h3>30+</h3>
+            <p>Verified Learning Resources</p>
+          </div>
+          <div class="impact-item">
+            <h3>24+</h3>
+            <p>Portfolio Project Prompts</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials (Clearly Labelled Sample Content) -->
+      <section class="section-block bg-subtle">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-tag">Sample Student Stories</span>
+            <h2>How Students Use SkillVerse</h2>
+            <p class="sample-disclaimer"><i class="fa-solid fa-circle-info"></i> Note: The profiles below are sample student personas created to illustrate platform use cases.</p>
+          </div>
+          <div class="grid-3">
+            <div class="testimonial-card">
+              <span class="sample-pill">Sample Story</span>
+              <p>"I was torn between UI/UX Design and Frontend Development. The discovery quiz and skill tests showed my strength in visual systems and CSS, giving me a clear 8-stage roadmap."</p>
+              <div class="author-row">
+                <div class="avatar-circle">AP</div>
+                <div>
+                  <strong>Ananya Patel (Sample Persona)</strong>
+                  <span>2nd Year B.Tech CSE Student</span>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <span class="sample-pill">Sample Story</span>
+              <p>"Instead of randomly watching tutorials, I used the Data Analyst roadmap and project generator to build an interactive sales dashboard for my college mini-project."</p>
+              <div class="author-row">
+                <div class="avatar-circle">RK</div>
+                <div>
+                  <strong>Rohan Kulkarni (Sample Persona)</strong>
+                  <span>3rd Year B.Sc. IT Student</span>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-card">
+              <span class="sample-pill">Sample Story</span>
+              <p>"Tracking daily learning goals and unlocking badges kept me consistent during semester breaks. Having all documentation links in one place saved hours."</p>
+              <div class="author-row">
+                <div class="avatar-circle">SM</div>
+                <div>
+                  <strong>Sneha Menon (Sample Persona)</strong>
+                  <span>Final Year BCA Student</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="section-block">
+        <div class="container narrow-container">
+          <div class="section-heading">
+            <span class="section-tag">FAQ</span>
+            <h2>Frequently Asked Questions</h2>
+          </div>
+          <div class="faq-list" id="faq-list">
+            <div class="faq-item">
+              <button class="faq-question">How does the Career Discovery Quiz calculate recommendations? <i class="fa-solid fa-chevron-down"></i></button>
+              <div class="faq-answer"><p>SkillVerse uses a deterministic, rule-based weighted scoring engine. Each answer adds points across specific career affinity dimensions (such as coding logic, visual design, data analysis, security, and product strategy) to rank your top three matches transparently.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">Is my progress saved if I close or refresh the browser? <i class="fa-solid fa-chevron-down"></i></button>
+              <div class="faq-answer"><p>Yes! All profile details, quiz results, skill test scores, roadmap checkboxes, saved careers, bookmarked resources, and earned badges are stored locally in your browser via LocalStorage.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">Are the learning resources free to access? <i class="fa-solid fa-chevron-down"></i></button>
+              <div class="faq-answer"><p>Yes, the Resource Hub prioritizes reputable free documentation, open-source curricula, and free educational platforms, with external links clearly marked.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-question">Can I reset my data and start fresh? <i class="fa-solid fa-chevron-down"></i></button>
+              <div class="faq-answer"><p>Absolutely. You can reset individual career roadmaps anytime or use the "Reset All Progress" button in your Student Dashboard after confirming your choice.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== 2. STUDENT DASHBOARD VIEW ==================== -->
+    <section id="view-dashboard" class="page-view">
+      <div class="container section-block">
+        <!-- Dashboard Welcome Banner -->
+        <div class="dash-banner">
+          <div class="dash-user-info">
+            <div class="dash-avatar" id="dash-avatar">ST</div>
+            <div>
+              <span class="pill-badge light">Student Workspace</span>
+              <h1 id="dash-welcome-title">Welcome back, Student!</h1>
+              <p id="dash-user-meta">B.Tech Computer Science • Target: <strong id="dash-target-career">Not Selected Yet</strong></p>
+            </div>
+          </div>
+          <div class="dash-banner-actions">
+            <button class="btn btn-light" id="open-profile-modal-btn"><i class="fa-solid fa-user-pen"></i> Edit Profile</button>
+            <button class="btn btn-danger-outline" id="clear-all-progress-btn"><i class="fa-solid fa-trash-can"></i> Clear Progress</button>
+          </div>
+        </div>
+
+        <!-- KPI Stats Row -->
+        <div class="grid-4 dash-stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon purple"><i class="fa-solid fa-route"></i></div>
+            <div>
+              <span class="stat-label">Roadmap Progress</span>
+              <h3 id="stat-roadmap-pct">0%</h3>
+              <small id="stat-milestones-count">0 milestones completed</small>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon blue"><i class="fa-solid fa-clipboard-check"></i></div>
+            <div>
+              <span class="stat-label">Skill Assessments</span>
+              <h3 id="stat-tests-taken">0 / 6</h3>
+              <small id="stat-avg-score">Avg Score: --</small>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon amber"><i class="fa-solid fa-fire"></i></div>
+            <div>
+              <span class="stat-label">Learning Streak</span>
+              <h3 id="stat-streak">1 Day</h3>
+              <small>Active today</small>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon emerald"><i class="fa-solid fa-medal"></i></div>
+            <div>
+              <span class="stat-label">Badges Unlocked</span>
+              <h3 id="stat-badges-count">0 / 6</h3>
+              <small>Complete tasks to earn</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Smart Recommendations Strip -->
+        <div class="card-panel smart-rec-panel">
+          <div class="panel-header">
+            <div>
+              <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Smart Next-Step Recommendations</h3>
+              <p class="muted-text">Rule-based suggestions dynamically updated from your quiz, skill scores, and roadmap activity.</p>
+            </div>
+          </div>
+          <div id="smart-recommendations-grid" class="grid-3"></div>
+        </div>
+
+        <!-- Dashboard Main 2-Column Layout -->
+        <div class="dash-main-grid">
+          <!-- Left Column -->
+          <div class="dash-col">
+            <!-- Skills Overview -->
+            <div class="card-panel">
+              <div class="panel-header">
+                <h3><i class="fa-solid fa-chart-simple"></i> Skills Assessment Overview</h3>
+                <button class="text-btn" data-nav="assessments">Take Skill Tests →</button>
+              </div>
+              <div id="dash-skills-overview" class="skills-bars-list"></div>
+            </div>
+
+            <!-- Daily Learning Goals -->
+            <div class="card-panel">
+              <div class="panel-header">
+                <h3><i class="fa-solid fa-list-check"></i> Daily Learning Goals</h3>
+                <span id="goals-counter" class="pill-small">0/0 Done</span>
+              </div>
+              <form id="add-goal-form" class="inline-form">
+                <input type="text" id="new-goal-input" placeholder="Add a study goal (e.g., Complete CSS Grid module)..." required maxlength="80" />
+                <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Add</button>
+              </form>
+              <ul id="daily-goals-list" class="goals-list"></ul>
+            </div>
+
+            <!-- Achievement Badges -->
+            <div class="card-panel">
+              <div class="panel-header">
+                <h3><i class="fa-solid fa-trophy"></i> Achievement Badges</h3>
+              </div>
+              <div id="badges-grid" class="badges-grid"></div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="dash-col">
+            <!-- Recommended Career Paths -->
+            <div class="card-panel">
+              <div class="panel-header">
+                <h3><i class="fa-solid fa-compass"></i> Recommended & Saved Careers</h3>
+                <button class="text-btn" data-nav="quiz">Retake Quiz →</button>
+              </div>
+              <div id="dash-careers-list" class="compact-list"></div>
+            </div>
+
+            <!-- Recently Explored Careers -->
+            <div class="card-panel">
+              <div class="panel-header">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> Recently Explored</h3>
+              </div>
+              <div id="dash-recent-careers" class="compact-list"></div>
+            </div>
+
+            <!-- Saved Resources & Projects -->
+            <div class="card-panel">
+              <div class="panel-header">
+                <h3><i class="fa-solid fa-bookmark"></i> Saved Resources & Projects</h3>
+                <button class="text-btn" data-nav="resources">Browse Hub →</button>
+              </div>
+              <div id="dash-saved-items" class="compact-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. CAREER DISCOVERY QUIZ VIEW ==================== -->
+    <section id="view-quiz" class="page-view">
+      <div class="container section-block narrow-container">
+        <div class="section-heading">
+          <span class="section-tag">Career Discovery Engine</span>
+          <h1>Find Your Best-Fit Career Path</h1>
+          <p>Answer 12 thoughtful questions about your interests, problem-solving habits, and work preferences.</p>
+        </div>
+
+        <!-- Quiz Intro Card -->
+        <div id="quiz-intro-card" class="card-panel quiz-box center-text">
+          <div class="icon-box purple large"><i class="fa-solid fa-compass"></i></div>
+          <h2>Ready to Discover Your Strengths?</h2>
+          <p>Takes ~3 minutes • 12 Questions • Generates your Top 3 Career Matches with skill gap insights.</p>
+          <button id="start-quiz-btn" class="btn btn-primary btn-lg">Start Career Quiz <i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+
+        <!-- Quiz Active Question Card -->
+        <div id="quiz-active-card" class="card-panel quiz-box hidden">
+          <div class="quiz-progress-header">
+            <span id="quiz-question-counter">Question 1 of 12</span>
+            <span id="quiz-category-tag" class="pill-small">Interests</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="quiz-progress-bar" style="width: 8%;"></div></div>
+          <h2 id="quiz-question-text" class="quiz-q-title">Question text loads here</h2>
+          <div id="quiz-options-container" class="quiz-options"></div>
+          <div class="quiz-nav-footer">
+            <button id="quiz-prev-btn" class="btn btn-outline" disabled><i class="fa-solid fa-arrow-left"></i> Previous</button>
+            <button id="quiz-next-btn" class="btn btn-primary" disabled>Next Question <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Quiz Results Container -->
+        <div id="quiz-results-card" class="hidden">
+          <div class="card-panel result-hero-banner center-text">
+            <span class="pill-badge light"><i class="fa-solid fa-check-circle"></i> Assessment Complete</span>
+            <h2>Your Top 3 Career Recommendations</h2>
+            <p>Calculated directly from your responses across technical affinity, creativity, logic, and collaboration.</p>
+          </div>
+          <div id="quiz-top-matches" class="grid-3"></div>
+          <div class="center-cta">
+            <button id="retake-quiz-btn" class="btn btn-outline"><i class="fa-solid fa-rotate-right"></i> Retake Quiz</button>
+            <button class="btn btn-primary" data-nav="dashboard">Go to My Dashboard <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SKILL ASSESSMENT MODULE VIEW ==================== -->
+    <section id="view-assessments" class="page-view">
+      <div class="container section-block">
+        <div class="section-heading">
+          <span class="section-tag">Skill Benchmarking</span>
+          <h1>Interactive Skill Assessments</h1>
+          <p>Evaluate your proficiency across 6 core employability domains. Results update your dashboard profile automatically.</p>
+        </div>
+
+        <!-- Test Selection Grid -->
+        <div id="assessment-hub-grid" class="grid-3"></div>
+
+        <!-- Active Skill Test Runner -->
+        <div id="assessment-runner" class="card-panel narrow-container hidden">
+          <div class="quiz-progress-header">
+            <h3 id="test-runner-title">Skill Test</h3>
+            <button id="exit-test-btn" class="text-btn"><i class="fa-solid fa-xmark"></i> Exit Test</button>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="test-progress-fill" style="width: 0%;"></div></div>
+          <div id="test-question-nav" class="question-pills"></div>
+          <h3 id="test-question-text" class="quiz-q-title"></h3>
+          <div id="test-options-list" class="quiz-options"></div>
+          <div class="quiz-nav-footer">
+            <button id="test-prev-btn" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+            <button id="test-next-btn" class="btn btn-outline">Next <i class="fa-solid fa-arrow-right"></i></button>
+            <button id="test-submit-btn" class="btn btn-primary hidden"><i class="fa-solid fa-paper-plane"></i> Submit Test</button>
+          </div>
+        </div>
+
+        <!-- Skill Test Result Summary -->
+        <div id="assessment-result-box" class="card-panel narrow-container hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CAREER EXPLORATION VIEW ==================== -->
+    <section id="view-careers" class="page-view">
+      <div class="container section-block">
+        <div class="section-heading">
+          <span class="section-tag">Career Library</span>
+          <h1>Explore 12 Future-Ready Careers</h1>
+          <p>Compare technical requirements, soft skills, tools, responsibilities, and growth opportunities.</p>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="filter-bar">
+          <div class="search-input-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="career-search-input" placeholder="Search career title, skill, or tool (e.g., Python, Figma, AWS)..." />
+          </div>
+          <div class="filter-pills" id="career-domain-filters">
+            <button class="filter-pill active" data-domain="all">All Roles (12)</button>
+            <button class="filter-pill" data-domain="development">Development</button>
+            <button class="filter-pill" data-domain="data-ai">Data & AI</button>
+            <button class="filter-pill" data-domain="design-product">Design & Product</button>
+            <button class="filter-pill" data-domain="infra-security">Cloud & Security</button>
+          </div>
+        </div>
+
+        <!-- Careers Grid -->
+        <div id="careers-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. PERSONALIZED ROADMAP VIEW ==================== -->
+    <section id="view-roadmap" class="page-view">
+      <div class="container section-block">
+        <div class="section-heading">
+          <span class="section-tag">Step-by-Step Learning Paths</span>
+          <h1>Interactive Career Roadmaps</h1>
+          <p>Select a career path, check off stages as you master them, and save your learning progress.</p>
+        </div>
+
+        <!-- Roadmap Selector & Progress Header -->
+        <div class="card-panel roadmap-control-bar">
+          <div class="roadmap-select-group">
+            <label for="roadmap-career-select"><strong>Select Target Career:</strong></label>
+            <select id="roadmap-career-select" class="form-select"></select>
+          </div>
+          <div class="roadmap-stats-summary">
+            <span id="roadmap-stage-summary">0 of 8 Stages Completed</span>
+            <strong id="roadmap-pct-label">0%</strong>
+          </div>
+          <div class="roadmap-actions">
+            <button id="save-roadmap-btn" class="btn btn-primary btn-sm"><i class="fa-solid fa-floppy-disk"></i> Save Progress</button>
+            <button id="reset-roadmap-btn" class="btn btn-outline btn-sm"><i class="fa-solid fa-rotate-left"></i> Reset Roadmap</button>
+          </div>
+        </div>
+
+        <div class="progress-bar large-bar"><div class="progress-fill" id="roadmap-main-progress" style="width: 0%;"></div></div>
+
+        <!-- Timeline Roadmap Container -->
+        <div id="roadmap-timeline" class="roadmap-timeline"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. LEARNING RESOURCE HUB VIEW ==================== -->
+    <section id="view-resources" class="page-view">
+      <div class="container section-block">
+        <div class="section-heading">
+          <span class="section-tag">Curated Study Library</span>
+          <h1>Learning Resource Hub</h1>
+          <p>Trusted free courses, official documentation, YouTube channels, practice arenas, and interview prep guides.</p>
+        </div>
+
+        <!-- Search & Category Filter -->
+        <div class="filter-bar">
+          <div class="search-input-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="resource-search-input" placeholder="Search resources by topic, platform, or skill..." />
+          </div>
+          <div class="filter-pills" id="resource-category-filters">
+            <button class="filter-pill active" data-category="all">All Resources</button>
+            <button class="filter-pill" data-category="Free Courses">Free Courses</button>
+            <button class="filter-pill" data-category="YouTube Channels">YouTube Channels</button>
+            <button class="filter-pill" data-category="Documentation">Documentation</button>
+            <button class="filter-pill" data-category="Coding Practice">Coding Practice</button>
+            <button class="filter-pill" data-category="Project Guides">Project Guides</button>
+            <button class="filter-pill" data-category="Interview Prep">Interview Prep</button>
+          </div>
+        </div>
+
+        <div id="resources-grid" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. PROJECT IDEA GENERATOR VIEW ==================== -->
+    <section id="view-projects" class="page-view">
+      <div class="container section-block">
+        <div class="section-heading">
+          <span class="section-tag">Hands-On Builder</span>
+          <h1>Portfolio Project Idea Generator</h1>
+          <p>Select a domain and difficulty level to generate practical project briefs complete with tech stack and learning outcomes.</p>
+        </div>
+
+        <div class="card-panel project-generator-controls">
+          <div class="form-group">
+            <label for="project-category-select">Domain Category</label>
+            <select id="project-category-select" class="form-select">
+              <option value="Web Development">Web Development</option>
+              <option value="Artificial Intelligence">Artificial Intelligence</option>
+              <option value="Data Science">Data Science</option>
+              <option value="Cybersecurity">Cybersecurity</option>
+              <option value="App Development">App Development</option>
+              <option value="UI/UX Design">UI/UX Design</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="project-difficulty-select">Difficulty Level</label>
+            <select id="project-difficulty-select" class="form-select">
+              <option value="All">Any Difficulty</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+          <button id="generate-project-btn" class="btn btn-primary btn-lg">
+            <i class="fa-solid fa-wand-sparkles"></i> Generate Project Idea
+          </button>
+        </div>
+
+        <!-- Generated Project Showcase -->
+        <div id="generated-project-display" class="project-showcase-container"></div>
+
+        <!-- Saved Projects Section -->
+        <div class="saved-projects-section">
+          <h3><i class="fa-solid fa-folder-open"></i> My Saved Project Ideas</h3>
+          <div id="saved-projects-grid" class="grid-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Career Detail Modal -->
+  <div id="career-detail-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-career-title">
+    <div class="modal-card large-modal">
+      <button class="modal-close-btn" id="close-career-modal" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      <div id="career-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Profile Edit Modal -->
+  <div id="profile-edit-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-heading">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="close-profile-modal" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      <h2 id="profile-modal-heading"><i class="fa-solid fa-user-graduate"></i> Edit Student Profile</h2>
+      <form id="profile-edit-form" class="stacked-form" novalidate>
+        <div class="form-group">
+          <label for="profile-name">Full Name *</label>
+          <input type="text" id="profile-name" required minlength="2" placeholder="Enter your full name" />
+          <span class="error-msg" id="err-profile-name"></span>
+        </div>
+        <div class="form-group">
+          <label for="profile-degree">Degree / Branch *</label>
+          <input type="text" id="profile-degree" required placeholder="e.g., B.Tech Computer Science" />
+          <span class="error-msg" id="err-profile-degree"></span>
+        </div>
+        <div class="form-group">
+          <label for="profile-year">Academic Year *</label>
+          <select id="profile-year" class="form-select">
+            <option value="1st Year">1st Year</option>
+            <option value="2nd Year">2nd Year</option>
+            <option value="3rd Year">3rd Year</option>
+            <option value="Final Year">Final Year</option>
+            <option value="Graduate">Recent Graduate</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="profile-career-interest">Primary Career Interest</label>
+          <select id="profile-career-interest" class="form-select"></select>
+        </div>
+        <div class="form-group">
+          <label for="profile-bio">Learning Objective / Bio</label>
+          <textarea id="profile-bio" rows="3" maxlength="160" placeholder="Briefly describe what you want to build or learn this semester..."></textarea>
+        </div>
+        <div class="modal-footer-btns">
+          <button type="button" class="btn btn-outline" id="cancel-profile-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top-btn" class="back-to-top hidden" aria-label="Back to top" title="Back to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo" data-nav="home">
+          <span class="logo-icon"><i class="fa-solid fa-compass-drafting"></i></span>
+          <span class="logo-text">Skill<span>Verse</span></span>
+        </a>
+        <p>Empowering students to discover their natural strengths, master industry-relevant skills, and build confident career paths.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#quiz" data-nav="quiz">Career Discovery Quiz</a></li>
+          <li><a href="#assessments" data-nav="assessments">Skill Assessments</a></li>
+          <li><a href="#careers" data-nav="careers">Career Explorer</a></li>
+          <li><a href="#roadmap" data-nav="roadmap">Learning Roadmaps</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Student Tools</h4>
+        <ul>
+          <li><a href="#dashboard" data-nav="dashboard">Student Dashboard</a></li>
+          <li><a href="#resources" data-nav="resources">Resource Hub</a></li>
+          <li><a href="#projects" data-nav="projects">Project Generator</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Academic Project Info</h4>
+        <p><i class="fa-solid fa-envelope"></i> support@skillverse.edu.in</p>
+        <p><i class="fa-solid fa-location-dot"></i> Dept. of Computer Science & Web Tech</p>
+        <p class="footer-note">Built with HTML5, CSS3 & Vanilla JavaScript.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 SkillVerse – Discover Your Skills. Explore Your Future. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main JavaScript File -->
+  <script src="skillverse.js"></script>
+</body>
+</html>
